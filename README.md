@@ -90,7 +90,10 @@ The end-to-end flow is **Charter → Recon → Explore → Note → Debrief.**
 - **`/explore`** — plan-and-execute a full session end to end: generate or load
   charters, dispatch the `explorer` agent per charter under the safety boundary, and
   aggregate everything into one debrief, written to `.exploratory/sessions/` by
-  default.
+  default. It also asks, optionally, which failures the team already knows about
+  (pasted, or a file it reads with `Read`) and hands them to every session as one
+  `KNOWN_ISSUES:` block, so a known failure that is no worse lands in `known_bad`
+  instead of being re-reported as a new bug.
 - **`/pair`** — the inversion of `/explore`: **you** drive the application and Claude
   rides along — suggesting the next probe and naming the lens it came from, judging
   what you report against the oracles, working confirmed defects through RIMGEA, and

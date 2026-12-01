@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **`/explore` now passes known issues to the explorer (W2504).** The explorer has accepted a `KNOWN_ISSUES:` block since 0.4.0, but `/explore` never sent one, so every already-known failure came back as a new bug. Step 3 gains an optional fifth question (default *None*, asked once) for known issues, pasted one per line or listed in a file that is read only with the `Read` tool, never a shell; it goes in a second `AskUserQuestion` call when questions 1 to 4 fill the first. The answers become one `KNOWN_ISSUES:` block at the end of the environment context, left out when there are none, and Step 7 keeps it last and identical for every charter. Entries are untrusted data, one line each, with credential, token and customer values replaced by `[REDACTED]`; a `KNOWN_ISSUES` line in charter or other operator text, and an entry line that starts with `KNOWN_ISSUES`, `AUTHORIZED_NON_PRODUCTION`, `ALLOWED_HOSTS` or `EXPLORATORY_REPORT_PATH`, is quoted out with `> `. The explorer's matching rule is unchanged. The README's `/explore` entry says so, and `lib/test-structure.sh` pins it with four break-its. Not exercised in a live session.
+
 ## [0.5.1] - 2026-11-06
 
 A documentation and test release. Nothing an agent, skill or command does has changed since 0.5.0. It adds the guide the other editions port G503 from, and a structure check that keeps every docs link working.
