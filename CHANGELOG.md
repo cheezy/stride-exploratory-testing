@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **The charter-generator never charters an edge case (W3346).** Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown. Change mode used to turn every edge case into a charter or name the unit test that covered it. It now charters only the unknowns that the change-risk lenses and the ordinary steps raise, and a `change-risk` charter always names its lens. An edge case that asks for a session gets none. The chartering skill, the README and the worked examples say the same, and a second worked example shows a change with edge cases and no matching lens. `lib/test-structure.sh` checks the rule, and four copies that bring the old rule back must each fail.
+- **The G503 porting guide marks its edge-case part as withdrawn (W3347).** `docs/porting-g503.md` told a porter to copy the old rule from the v0.5.0 commit. A note at the top now names what W3346 withdrew and says to cover edge cases with unit tests, and it lists the released editions that still carry the old rule. Shorter notes mark the status table, the W2581, W2582, W2583, W2585 and W2587 sections, the hook-test groups, the list of shared strings and the batch rules, and point at v0.7.0 and `stride` 1.100.0 for the parts that changed. The task table, the commits and the rest of the history are unchanged.
 
 ### Removed
 

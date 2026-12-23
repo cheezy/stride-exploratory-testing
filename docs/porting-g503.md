@@ -13,9 +13,32 @@ goal shipped. G503 changed two plugins so that those sessions would catch them:
   outcome per charter, a goal-scope pass, and charter-ready manual tests at
   task authoring. Released in `stride` 1.87.0 (2026-11-05).
 
-**Superseded in part by v0.7.0 and `stride` 1.100.0.** Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown.
-Ignore this guide's edge-case charters and `edge_cases_covered`; ports drop both.
-The history below is left as it was.
+> **Withdrawn by W3346 (2026-12-23): the edge-case part of G503.** Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown.
+>
+> Two things this guide describes are withdrawn: W2581's edge-case charters with
+> their `edge_cases_covered` field, and W2582's rule that Step 5.5 fires on
+> manual tests or edge cases. Do not port either, and remove both from an
+> edition that already has them. In a port:
+>
+> - cover every edge case with a unit test, never with a charter or a session;
+> - make charters only from manual tests and from the charter-generator's change
+>   mode, which uses the change-risk lenses and its ordinary steps;
+> - take the charter-generator, the chartering skill, the worked examples and
+>   their checks from this plugin's v0.7.0, and the Step 5.5 text from `stride`
+>   1.100.0, not from the G503 commits.
+>
+> These editions carry the withdrawn part and need it removed, as checked on
+> 2026-12-23:
+>
+> - the charter-generator that charters edge cases: gemini v0.4.0, opencode
+>   v0.5.0, copilot v0.4.0 and codex v0.4.3, in their
+>   `stride-<edition>-exploratory-testing` repositories;
+> - the "manual tests or edge cases" gate: `stride-codex` v1.50.0. The gates of
+>   `stride-gemini` v1.59.0, `stride-opencode` v1.48.0 and `stride-copilot`
+>   v2.53.0 read manual tests only.
+>
+> The rest of G503 still stands. The history below is kept as it was, and a
+> *Withdrawn by W3346* note marks each section this changes.
 
 The four port goals (gemini, opencode, copilot, codex) were filed before any of
 G503 had landed. This guide records what actually shipped, so that each port
@@ -24,12 +47,14 @@ copies the released behaviour rather than the G503 task text.
 **Ports shipped so far:** opencode, in `stride-opencode-exploratory-testing`
 v0.5.0 (2026-11-06). The editions tables below still show every edition as it
 was checked before its port, so read opencode's current state from its own
-repository.
+repository. By 2026-12-23 gemini, copilot and codex had shipped too. All four
+carry the withdrawn edge-case part, so do not copy it from any of them.
 
 **Port from landed sections only.** Every section below describes shipped
 behaviour at this repository's commit `88e47cc` (the v0.5.0 release). That
 includes `d560bd0`, which rewrote parts of W2580 after it landed, so port from
-the release, not from one task's commit.
+the release, not from one task's commit. The edge-case part is the exception:
+see *Withdrawn by W3346* above.
 
 ## Status
 
@@ -46,6 +71,9 @@ the release, not from one task's commit.
 | W2586 | `stride` | A goal-scope pass when the task is its goal's last open child | `ec65ec1` | `stride` only; released in `stride` 1.87.0 (2026-11-05) |
 | W2587 | `stride` | Task authoring writes charter-ready manual tests and lens-driven edge cases | `1db0f72` | `stride` only; released in `stride` 1.87.0 (2026-11-05) |
 | W2588 | `stride` | A replay of the new Step 5.5 against G489 | `56b5763` | measured 2026-11-05; `stride` docs only; in no release |
+
+*Withdrawn by W3346:* `edge_cases_covered` in the W2581 row, and "or edge cases"
+in the W2582 row. The rows record what G503 released.
 
 Two commits carry no task:
 
@@ -290,6 +318,13 @@ to `stride`'s `.stride.md` and `.stride_auth.md`. Port that version.
 
 ### W2581 — charter-generator change mode (released in v0.5.0 (2026-11-05))
 
+> **Withdrawn by W3346, in part.** Do not port the edge-case bullet, the
+> `edge_cases_covered` array or the *Chartering a change from its edge cases*
+> section described below. Port change mode from v0.7.0. There no edge case is
+> chartered, a `change-risk` charter always names its lens, the skill section is
+> *Chartering a change from its unknowns*, and a second worked example has edge
+> cases and no matching lens. Lenses, `surface` and `change-risk` still stand.
+
 **What shipped.** `agents/charter-generator.md` gains an optional
 `change context` input, labelled untrusted data. It carries the change's target,
 acceptance criteria, edge cases, key files, changed-file list and named unit
@@ -348,9 +383,21 @@ None of these changes a task field, the server or the API. Each ports to the
 lives*, not to these variants. In `stride`, bash hook-suite Groups 69 to 74 pin
 them; a port without a hook suite says in its changelog that the rule is not
 checked mechanically. Each `stride`-side change needs its own edition's contract
-1.1 explorer and change-mode charter-generator first.
+1.1 explorer and change-mode charter-generator first. *Withdrawn by W3346:* the
+older groups' edge-case assertions. Take the groups from `stride` 1.100.0, where
+Group 89 pins the edge-case rule.
 
 ### W2582 — charters from manual tests, edge cases and change risk (`stride` only; released in `stride` 1.87.0 (2026-11-05))
+
+> **Withdrawn by W3346, in part.** Do not port "**or** `edge_cases`", or the
+> mapping of edge cases to charters. Port Step 5.5 from `stride` 1.100.0. It
+> fires only when `manual_tests` is non-empty, and sends the charter-generator no
+> edge cases. Every edge case gets a unit test, named on its own `Edge case:`
+> line in `completion_notes`, and the task reviewer raises a finding for one
+> without a unit test. Port step 1c's filter too: a manual test that only
+> restates an edge case maps to that entry's unit test, and a charter whose
+> question an edge case already answers is dropped, whatever its lens. The
+> change-mode dispatch, the cap and the probe budget still stand.
 
 **What shipped.** Step 5.5 and its Phase 3.5 twin fire when
 `testing_strategy.manual_tests` **or** `edge_cases` is non-empty. Before the
@@ -365,6 +412,10 @@ defaults to 12 probes. Commit `b80107d` (`stride`), Group 69.
 charter-generator, and must state it the way that runtime names agents.
 
 ### W2583 — `.exploratory.md` at Step 0 and no signed-out coverage (`stride` only; released in `stride` 1.87.0 (2026-11-05))
+
+> **Withdrawn by W3346, in part.** An auth-gated charter that is not dispatched
+> hands back only its manual tests. `bf66722` also hands back edge cases; take
+> this text from `stride` 1.100.0.
 
 **What shipped.** Step 0 reads `.exploratory.md` and shows its base URL,
 allowed hosts and harness command verbatim for confirmation. The fixed dispatch
@@ -392,6 +443,9 @@ tool. Elsewhere, keep the hand-back and record the gap in the changelog.
 
 ### W2585 — an outcome and an owner for every charter (`stride` only; released in `stride` 1.87.0 (2026-11-05))
 
+> **Withdrawn by W3346, in part.** A skipped Step 5.5 records its line only when
+> the task has manual tests. Edge cases alone record none.
+
 **What shipped.** `completion_notes` carries one `Exploratory charter r<N>:`
 line per charter, `completion_summary` one `Exploratory coverage:` line, and
 every charter not performed gets an owner: a follow-up identifier or a
@@ -416,6 +470,10 @@ Group 73.
 after W2582.
 
 ### W2587 — charter-ready manual tests at task authoring (`stride` only; released in `stride` 1.87.0 (2026-11-05))
+
+> **Extended by W3346.** Both rules below still stand. `stride` 1.100.0 adds a
+> third: every `edge_cases` entry has a matching `unit_tests` entry that names
+> the test covering it, and none becomes a charter. Port all three.
 
 **What shipped.** `stride-creating-tasks` and `stride-creating-goals` require
 each `manual_tests` entry to be a risk charter, not a click script, and
@@ -469,7 +527,8 @@ measured. A port's own measurement needs a replay in that runtime.
 ## Strings every edition keeps identical
 
 The `stride` ports read these by name. A translated, re-cased or renamed string
-breaks the consumer silently.
+breaks the consumer silently. *Withdrawn by W3346:* `edge_cases_covered` in the
+table below. Leave it out of every edition; the other strings still stand.
 
 | String | Where it is defined here |
 |---|---|
@@ -502,11 +561,13 @@ Each `stride` port releases its Step 5.5 changes by its own process.
 
 ## Rules for this batch
 
-1. **Port from landed sections only**, at `88e47cc`, including `d560bd0`.
+1. **Port from landed sections only**, at `88e47cc`, including `d560bd0`. Take
+   what W3346 changed from v0.7.0 and `stride` 1.100.0 instead.
 2. **Verify every mechanism a ported sentence names exists in that edition**:
    tools, turn bounds, write mechanism, policy files, installers and the card
    cap. The editions differ on all six.
-3. **Keep the strings above identical across editions**, and move the
+3. **Keep the strings above identical across editions**, except the withdrawn
+   `edge_cases_covered`, and move the
    explorer, every fixture that carries `contract_version` and the structure
    test's checks of it to `"1.1"` in the same commit.
 4. **Port in order.** W2578 before W2581. Each variant's W2580 before its
@@ -516,3 +577,5 @@ Each `stride` port releases its Step 5.5 changes by its own process.
    applicable" is distinguishable from "missed". Examples: no write tool, no
    browser in the main loop, a different card cap, no hook suite.
 6. **Claim nothing from W2588** for any port.
+7. **Never charter an edge case** (W3346). Cover each one with a unit test, and
+   keep exploratory sessions for what nobody knows yet.
