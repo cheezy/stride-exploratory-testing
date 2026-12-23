@@ -50,7 +50,7 @@ A good charter **gives direction, not steps**. It points the tester at a risk an
 
 You rarely start from a blank page. Charter sources, in rough order of how often they pay off:
 
-- **Requirements and specs** — each stated behavior implies a charter to probe its edges and its unstated assumptions.
+- **Requirements and specs** — each stated behavior implies a charter to probe its edges and its unstated assumptions. When the target is a code change, probe the assumptions only; its edges are edge cases, and those belong to unit tests.
 - **Implicit expectations** — the things no one wrote down but everyone assumes (data survives a refresh, concurrent edits don't clobber each other, errors are recoverable).
 - **Stakeholder questions** — "does this hold up under load?", "what happens on a flaky network?" Each worried question is a charter.
 - **Existing artifacts** — logs, past bug reports, support tickets, analytics, and the code itself. A cluster of past defects marks a neighborhood worth re-exploring.
@@ -102,7 +102,7 @@ The `charter-generator` agent does this when it is given a `change context`. The
 ## Handling the two common failure shapes
 
 - **Overbroad charter → split it.** If a charter names several targets or clearly can't fit a session, break it into one charter per target/risk, each independently explorable in ≤2 hours.
-- **"Charter" that is really a test case → reframe it.** If it has a single known expected result, it's a check. Either write it as an automated test, or widen it into an open question ("…to discover how X behaves under Y") that a session can genuinely *explore*.
+- **"Charter" that is really a test case → reframe it.** If it has a single known expected result, it's a check. Either write it as an automated test, or widen it into an open question ("…to discover how X behaves under Y") that a session can genuinely *explore*. An edge case of a code change is never widened: it stays a unit test.
 
 ## Safety of charter examples
 

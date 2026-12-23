@@ -1584,6 +1584,16 @@ if [ -f "$CHARTER_GEN" ] && [ -f "$CHARTERING" ] && [ -f "$FIX_CHARTERS" ] && [ 
       nope "chartering change section is missing required wording" "$needle"
     fi
   done
+  if oracle_section "$CHARTERING" 'Where charters come from' | grep -qF -- 'When the target is a code change, probe the assumptions only'; then
+    ok "chartering skill sends no code change to probe a requirement's edges"
+  else
+    nope "chartering skill sends a code change to probe a requirement's edges" "Where charters come from has no code-change exception"
+  fi
+  if oracle_section "$CHARTERING" 'Handling the two common failure shapes' | grep -qF -- 'An edge case of a code change is never widened'; then
+    ok "chartering reframe rule leaves out an edge case of a code change"
+  else
+    nope "chartering reframe rule widens an edge case of a code change" "Handling the two common failure shapes has no code-change exception"
+  fi
 
   # change_contract <charter-generator> <fixture> <heuristics>
   change_contract() {

@@ -4,6 +4,12 @@ All notable changes to the `stride-exploratory-testing` plugin are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **The chartering skill no longer sends a code change's edges to a session.** Two sentences outside its change section still did: *Where charters come from* said to probe a requirement's edges, and *Handling the two common failure shapes* said to widen a known-result check into an open question. Both now leave out a code change's edge cases, as the charter-generator already did, and `lib/test-structure.sh` checks both.
+
 ## [0.7.0] - 2026-12-23
 
 ### Changed
