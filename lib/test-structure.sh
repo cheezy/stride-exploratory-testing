@@ -1596,6 +1596,12 @@ if [ -f "$CHARTER_GEN" ] && [ -f "$CHARTERING" ] && [ -f "$FIX_CHARTERS" ] && [ 
     nope "chartering reframe rule widens an edge case of a code change" "Handling the two common failure shapes has no code-change exception"
   fi
 
+  if oracle_section "$FIX_CHARTERS" 'Anti-pattern: a "charter" that is really a test case' | grep -qF -- 'The edge cases of a code change are left out'; then
+    ok "example charters reframe no edge case of a code change"
+  else
+    nope "example charters reframe an edge case of a code change" "the anti-pattern section has no code-change exception"
+  fi
+
   # change_contract <charter-generator> <fixture> <heuristics>
   change_contract() {
     python3 -c '

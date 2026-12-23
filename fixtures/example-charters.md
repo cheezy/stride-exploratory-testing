@@ -266,6 +266,7 @@ The generator's output:
 
 The most common charter-writing mistake is smuggling in a check — something with a
 single known expected result. Spot it and reframe it into an open question.
+The edge cases of a code change are left out: each stays a unit test and is never reframed.
 
 | ❌ Not a charter (a check) | Why | ✅ Reframed as a charter |
 |---|---|---|
