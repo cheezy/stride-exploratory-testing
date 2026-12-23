@@ -31,11 +31,11 @@ goal shipped. G503 changed two plugins so that those sessions would catch them:
 > 2026-12-23:
 >
 > - the charter-generator that charters edge cases: gemini v0.4.0, opencode
->   v0.5.0, copilot v0.4.0 and codex v0.4.3, in their
+>   v0.6.0, copilot v0.4.0 and codex v0.4.3, in their
 >   `stride-<edition>-exploratory-testing` repositories;
-> - the "manual tests or edge cases" gate: `stride-codex` v1.50.0. The gates of
->   `stride-gemini` v1.59.0, `stride-opencode` v1.48.0 and `stride-copilot`
->   v2.53.0 read manual tests only.
+> - the "manual tests or edge cases" gate: `stride-codex` v1.51.0. The gates of
+>   `stride-gemini` v1.61.0, `stride-opencode` v1.50.0 and `stride-copilot`
+>   v2.54.0 read manual tests only.
 >
 > The rest of G503 still stands. The history below is kept as it was, and a
 > *Withdrawn by W3346* note marks each section this changes.
