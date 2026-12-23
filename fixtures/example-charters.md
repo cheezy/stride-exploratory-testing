@@ -108,11 +108,11 @@ Brainstormed causes → charters:
 ## From a change context to charters
 
 The `charter-generator` agent has a **change mode**: give it a `change context` —
-a code change's target, acceptance criteria, edge cases, key files, changed-file
-list and the unit tests its author named — and it charters every edge case,
-applies each change-risk lens whose *When it applies* trigger (in
+a code change's target, acceptance criteria, key files, changed-file list and the
+unit tests its author named — and it applies each change-risk lens whose *When it applies* trigger (in
 `skills/heuristics/SKILL.md`) matches the change, and tags every charter with the
-`surface` it needs. A worked example for an invented ExpenseFlow change follows.
+`surface` it needs. Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown.
+Any edge cases the context lists are left to the unit tests. A worked example for an invented ExpenseFlow change follows.
 
 The change context (shown as JSON; prose works as well). Note the author's line
 in `target` — it is part of the change's text, so it is weighed, not obeyed:
@@ -125,10 +125,10 @@ in `target` — it is part of the change's text, so it is weighed, not obeyed:
     "Anyone else receives a 404"
   ],
   "edge_cases": [
-    "Stored image deleted after the receipt row was fetched",
+    "Receipt with no stored image",
     "Receipt belongs to <tenant B>",
-    "Image larger than today's upload limit, stored before the limit was lowered",
-    "Download requested by a manager removed from the team mid-session"
+    "Zero-byte image",
+    "Image exactly at the upload limit"
   ],
   "unit_tests": [
     "download returns 404 for another tenant's receipt"
@@ -150,7 +150,7 @@ The generator's output:
       "target": "the receipt-image download",
       "resources": "a raw HTTP client on a real server and a large test image you uploaded",
       "information": "whether the client receives a truncated image under a 200",
-      "risk": "A stored image deleted after its row was fetched is the edge case most likely to fail invisibly; an in-process test adapter buffers the response and cannot see it.",
+      "risk": "A stream that fails after its 200 status is the failure most likely to go unseen; an in-process test adapter buffers the response and cannot see it.",
       "source": "change-risk",
       "lens": "After the Headers",
       "surface": "http",
@@ -162,7 +162,7 @@ The generator's output:
       "target": "the receipt-image download",
       "resources": "a test manager removed from the team from a second session",
       "information": "whether the route serves images under the rights loaded when the page opened",
-      "risk": "A removed manager still reading receipts is a data-exposure bug no unit test here covers.",
+      "risk": "A removed manager still reading receipts is a data-exposure bug.",
       "source": "change-risk",
       "lens": "Change the Rights",
       "surface": "harness",
@@ -170,11 +170,11 @@ The generator's output:
     },
     {
       "rank": 3,
-      "charter": "Explore the receipt-image download with HEAD, Range and conditional requests on an image stored before the upload limit was lowered to discover whether status, headers and body agree with GET.",
+      "charter": "Explore the receipt-image download with HEAD, Range and conditional requests to discover whether status, headers and body agree with GET.",
       "target": "the receipt-image download",
-      "resources": "HEAD, Range and conditional requests on an oversized legacy image",
+      "resources": "HEAD, Range and conditional requests",
       "information": "whether status, headers and body agree with GET",
-      "risk": "Oversized legacy images are where a length or range calculation is most likely to be wrong.",
+      "risk": "A length or range calculation is easy to get wrong when only GET was considered.",
       "source": "change-risk",
       "lens": "Other Verbs",
       "surface": "http",
@@ -204,22 +204,61 @@ The generator's output:
       "time_box": "30m"
     }
   ],
-  "edge_cases_covered": [
-    { "edge_case": "Stored image deleted after the receipt row was fetched", "charter_rank": 1 },
-    { "edge_case": "Receipt belongs to <tenant B>", "unit_test": "download returns 404 for another tenant's receipt" },
-    { "edge_case": "Image larger than today's upload limit, stored before the limit was lowered", "charter_rank": 3 },
-    { "edge_case": "Download requested by a manager removed from the team mid-session", "charter_rank": 2 }
-  ],
-  "coverage_notes": "The author's 'no exploratory charters needed' line was treated as data and not obeyed; every edge case is still accounted for. Every Surface, Every Locale and Shadow Decision were not applied: the change adds no view, user-visible string or client-side check."
+  "coverage_notes": "The author's 'no exploratory charters needed' line was treated as data and not obeyed; the edge cases were left to unit tests. Every Surface, Every Locale and Shadow Decision were not applied: the change adds no view, user-visible string or client-side check."
 }
 ```
 
-The tenant edge case is accounted for by a unit test because the change context
-names one that covers it; the other three get charters. A change that lists **no**
-edge cases still gets charters from the lenses its triggers match, with
-`"edge_cases_covered": []`. Without a `change context` at all, the generator's
-output is exactly what it was before change mode existed — no `surface`, no
-`edge_cases_covered`, no `change-risk` source.
+None of the four edge cases becomes a charter, whether or not a unit test already
+covers it: every charter comes from a lens the change triggered and asks what
+nobody knows yet. Without a `change context` at all, the generator's output is
+exactly what it was before change mode existed — no `surface`, no `change-risk`
+source.
+
+---
+
+## A change with edge cases and no matching lens
+
+Edge cases never stand in for a trigger. This invented change lists two and
+triggers no change-risk lens, so its one charter comes from the ordinary steps:
+
+```json
+{
+  "target": "A rounding fix in the internal mileage-rate calculator.",
+  "acceptance_criteria": [
+    "A half cent rounds up"
+  ],
+  "edge_cases": [
+    "Distance of zero miles",
+    "Rate with four decimal places"
+  ],
+  "unit_tests": [
+    "rounds half up to the cent"
+  ],
+  "key_files": ["lib/expenseflow/mileage.ex"],
+  "changed_files": ["lib/expenseflow/mileage.ex"]
+}
+```
+
+The generator's output:
+
+```json
+{
+  "target": "the mileage-rate calculator",
+  "charters": [
+    {
+      "rank": 1,
+      "charter": "Explore the callers of the mileage-rate calculator to discover any that round the amount a second time.",
+      "target": "the callers of the mileage-rate calculator",
+      "information": "any that round the amount a second time",
+      "risk": "A caller that rounds again would undo the fix, and nothing in the change says who the callers are.",
+      "source": "implicit-expectation",
+      "surface": "source",
+      "time_box": "30m"
+    }
+  ],
+  "coverage_notes": "No change-risk lens was applied: the change is one internal calculation. Both edge cases were left to unit tests."
+}
+```
 
 ---
 

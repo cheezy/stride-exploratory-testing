@@ -4,6 +4,16 @@ All notable changes to the `stride-exploratory-testing` plugin are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-23
+
+### Changed
+
+- **The charter-generator never charters an edge case (W3346).** Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown. Change mode used to turn every edge case into a charter or name the unit test that covered it. It now charters only the unknowns that the change-risk lenses and the ordinary steps raise, and a `change-risk` charter always names its lens. An edge case that asks for a session gets none. The chartering skill, the README and the worked examples say the same, and a second worked example shows a change with edge cases and no matching lens. `lib/test-structure.sh` checks the rule, and four copies that bring the old rule back must each fail.
+
+### Removed
+
+- **The `edge_cases_covered` output field (W3346).** `stride` 1.99.0 and earlier chart edge cases by hand when the field is missing, so upgrade to `stride` 1.100.0 at the same time.
+
 ## [0.6.0] - 2026-12-01
 
 ### Added

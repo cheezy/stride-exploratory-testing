@@ -13,6 +13,10 @@ goal shipped. G503 changed two plugins so that those sessions would catch them:
   outcome per charter, a goal-scope pass, and charter-ready manual tests at
   task authoring. Released in `stride` 1.87.0 (2026-11-05).
 
+**Superseded in part by v0.7.0 and `stride` 1.100.0.** Edge cases are known boundary conditions, covered by unit tests; exploratory testing discovers the unknown.
+Ignore this guide's edge-case charters and `edge_cases_covered`; ports drop both.
+The history below is left as it was.
+
 The four port goals (gemini, opencode, copilot, codex) were filed before any of
 G503 had landed. This guide records what actually shipped, so that each port
 copies the released behaviour rather than the G503 task text.

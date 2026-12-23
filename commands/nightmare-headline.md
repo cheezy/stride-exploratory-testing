@@ -45,7 +45,7 @@ Present the collected headlines and have the user pick the one to pursue first v
 
 ### Step 5: Brainstorm contributing causes for the chosen nightmare
 
-For `CHOSEN_HEADLINE`, brainstorm the plausible *contributing causes* — the concrete mechanisms by which that headline could actually come true. Think about the failure conditions: a missing idempotency key on a retried request, a tenant filter dropped from a query, a race between concurrent writes, an unescaped value in a template, a boundary or encoding edge case, an environment/config difference. Drive this interactively (via `AskUserQuestion` in a group, or by proposing and refining candidates yourself when solo). Collect the causes as a short list — this is the risk context that sharpens the charters in the next step.
+For `CHOSEN_HEADLINE`, brainstorm the plausible *contributing causes* — the concrete mechanisms by which that headline could actually come true. Think about the failure conditions: a missing idempotency key on a retried request, a tenant filter dropped from a query, a race between concurrent writes, an unescaped value in a template, mishandled encoding, an environment/config difference. Drive this interactively (via `AskUserQuestion` in a group, or by proposing and refining candidates yourself when solo). Collect the causes as a short list — this is the risk context that sharpens the charters in the next step.
 
 ### Step 6: Refine the causes into charters via the `charter-generator` agent
 
