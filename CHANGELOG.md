@@ -8,7 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **The chartering skill no longer sends a code change's edges to a session.** Two sentences outside its change section still did: *Where charters come from* said to probe a requirement's edges, and *Handling the two common failure shapes* said to widen a known-result check into an open question. Both now leave out a code change's edge cases, as the charter-generator already did, and `lib/test-structure.sh` checks both.
+- **The chartering skill no longer sends a code change's edges to a session.** Two sentences outside its change section still did: *Where charters come from* said to probe a requirement's edges, and *Handling the two common failure shapes* said to widen a known-result check into an open question. Both now leave out a code change's edge cases, as the charter-generator already did.
+- **The charter-generator's edge-case rule closes two gaps.** It now also leaves out an edge case the generator thinks of itself, and says that when the lenses and the ordinary steps find nothing, the one charter it must return asks the change's riskiest open question, never an edge case.
+
+`lib/test-structure.sh` checks all four sentences.
 
 ## [0.7.0] - 2026-12-23
 

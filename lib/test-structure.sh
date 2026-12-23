@@ -1495,6 +1495,7 @@ if [ -f "$CHARTER_GEN" ] && [ -f "$CHARTERING" ] && [ -f "$FIX_CHARTERS" ] && [ 
   done
   EDGE_BULLET=$(grep -F -- '- **(a) Never charter an edge case (throughout).**' "$CHARTER_GEN")
   for needle in "$EDGE_RULE" 'never turn one into a charter, merge one into a charter' \
+      'or you think of yourself' "asks the change's riskiest open question, never an edge case" \
       'An edge case that asks for a session gets none' \
       'its charters come from the seven steps alone'; do
     if printf '%s\n' "$EDGE_BULLET" | grep -qF -- "$needle"; then
